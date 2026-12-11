@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064050-DF93-QuantumJensenShannonDivergenceSquareRootMetric",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The order-one quantum Jensen–Shannon divergence uses the von Neumann entropy\n\n$$S(A)=-\\sum_{i=1}^{n}\\lambda_i(A)\\ln\\lambda_i(A),$$\n\nwhere the eigenvalues $\\lambda_i(A)$ of the density matrix $A$ are counted with multiplicity. Use the natural logarithm and the continuous convention $0\\ln 0=0$. For an equally weighted pair of states, set\n\n$$\\operatorname{QJD}_1(\\rho,\\sigma)\n  =S\\!\\left(\\frac{\\rho+\\sigma}{2}\\right)-\\frac{S(\\rho)+S(\\sigma)}{2},\n  \\qquad d(\\rho,\\sigma)=\\sqrt{\\operatorname{QJD}_1(\\rho,\\sigma)}.$$\n\nFor every positive integer $n$, does $d$ define a metric on the density matrices on $\\mathbb C^n$? That is, do the following hold for all density matrices $\\rho,\\sigma,\\tau$ on that same space?\n\n$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+          "title": "Does the square root of quantum Jensen–Shannon divergence define a metric on all mixed states?",
+          "value": "This is the paper’s question about whether the entropy gap for two equally weighted quantum states gives a metric after taking its square root in every finite dimension. It includes triples of mixed states that do not commute."
+        },
+        "zh": {
+          "statement": "一阶量子 Jensen–Shannon 散度用冯·诺依曼熵定义。\n\n$$S(A)=-\\sum_{i=1}^{n}\\lambda_i(A)\\ln\\lambda_i(A),$$\n\n其中 $\\lambda_i(A)$ 是密度矩阵 $A$ 的特征值，按重数计入。取自然对数，并按连续延拓约定 $0\\ln 0=0$。对两个态的等权混合，定义\n\n$$\\operatorname{QJD}_1(\\rho,\\sigma)\n  =S\\!\\left(\\frac{\\rho+\\sigma}{2}\\right)-\\frac{S(\\rho)+S(\\sigma)}{2},\n  \\qquad d(\\rho,\\sigma)=\\sqrt{\\operatorname{QJD}_1(\\rho,\\sigma)}.$$\n\n对每个正整数 $n$，$d$ 是否为 $\\mathbb C^n$ 上密度矩阵集合的度量？也就是说，对同一空间上的任意密度矩阵 $\\rho,\\sigma,\\tau$，下列各式是否都成立？\n\n$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+          "title": "量子 Jensen–Shannon 散度的平方根在所有混态上是否为度量？",
+          "value": "此题问两个量子态等权混合产生的熵差，取平方根后能否在任意有限维中给出度量。量词包括彼此不对易的混态三元组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jop Briët",
+          "Peter Harremoës"
+        ],
+        "locator": "Section Six, Conclusions and Open Problems, page twelve, first sentence of the second paragraph",
+        "path": "README.md",
+        "prior_credit": "Jop Briët and Peter Harremoës posed the metric question. Dániel Virosztek later proved the metric property in all finite dimensions.",
+        "revision": "834e511e2e4902630ce1e0c2b56d1011426a61c1",
+        "sha256": "8bcc2e1fda5083f8fbbda1243ab4f80a423a3aef8419f32542e110ada1eee9ec"
+      },
+      "state": "preparing",
+      "target_digest": "e05e631354b706bb577e4c2561e3efc6dcf4d659d18fd147210a73c3d1f52e07"
+    }
+  }
 }
