@@ -24,6 +24,30 @@
           "value": "此题问两个量子态等权混合产生的熵差，取平方根后能否在任意有限维中给出度量。量词包括彼此不对易的混态三元组。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero eigenvalues contribute zero by the continuous extension of the product with the logarithm. Rank-deficient and pure states are included. Dimension one has the unique trace-one state. The zero-dimensional trace-one space is empty and is excluded by positive dimension. Repeated states in any triple remain allowed.",
+        "correspondence": {
+          "conclusion": "Definition One on page five specifies a real-valued metric by nonnegativity, zero distance exactly for identical inputs, symmetry and the triangle inequality. All these conditions occur as conjuncts in the target, with the third state universally quantified.",
+          "correspondence": "The characteristic polynomial roots of a Hermitian positive semidefinite matrix are the nonnegative real eigenvalues with multiplicity. Summing their negative logarithmic products gives the trace entropy. The midpoint and entropy average are exact, and the Lean metric axioms follow the stated order-one square-root question.",
+          "definitions": "The States subsection and Equation Five on page four give trace-one positive matrices and von Neumann entropy. Equation Eleven on page five gives the entropy gap for an even mixture, with the order-one limit specified on page four. The question takes its nonnegative square root.",
+          "hypotheses": "The target quantifies every positive natural-number dimension and three arbitrary density matrices in that common complex space. A density matrix is positive semidefinite and of trace one. No commutativity, invertibility, rank or dimension-two condition is imposed.",
+          "reviewer": "site-review-peySr6yUBBCRuRgORwE7CNK5g7658d5fKtyFvEZs9eQ",
+          "scope": "The mathematical target expands the historical question to the full density-matrix space, taking its mixed-state scope with the already considered pure states. The following sentence about exponential convexity quantifies finite families and coefficients, and the final sentence describes a stronger conditional embedding consequence. Those assertions have different scopes.",
+          "source_statement": "ArXiv 0806.4472 version four, page twelve, Section Six, paragraph two, sentence one, explicitly asks whether the square root of the order-one quantum Jensen divergence is a metric for all mixed states. The introduction on page two restates the general question."
+        },
+        "dependencies": "Mathlib supplies complex matrices, positive semidefiniteness, trace, characteristic polynomial roots, real logarithms and real square roots. The proposition explicitly defines its density matrix subtype and entropy. The static review leaves elaboration and verification to the pinned server and repository CI.",
+        "domains": "Positive finite dimension over the complex numbers. Matrices are indexed by the same finite type on both axes. Trace one and positive semidefiniteness are bundled in a subtype; the distance takes two members of that subtype and returns a real number.",
+        "evidence": {
+          "audit_sha256": "7eef808e7fca05b2c133be1e12fbe499623c04eccae9f1f46d52be404cb82aeb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00d0fe50bbce9133a256788164e3bc9c6793aa48a8e6f0b8b9996d2b20d3f38d"
+        },
+        "nonvacuity": "For every positive dimension the identity divided by the dimension is positive semidefinite with trace one. In dimensions at least two there are distinct rank-one states and noncommuting states, so the statement genuinely ranges beyond equal inputs and classical families.",
+        "preparer": "site-publication-834e511e2e4902630ce1e0c2b56d1011426a61c1",
+        "reviewer": "site-review-peySr6yUBBCRuRgORwE7CNK5g7658d5fKtyFvEZs9eQ",
+        "source_sha256": "8bcc2e1fda5083f8fbbda1243ab4f80a423a3aef8419f32542e110ada1eee9ec",
+        "target_digest": "e05e631354b706bb577e4c2561e3efc6dcf4d659d18fd147210a73c3d1f52e07"
+      },
       "source": {
         "authors": [
           "Jop Briët",
@@ -35,7 +59,7 @@
         "revision": "834e511e2e4902630ce1e0c2b56d1011426a61c1",
         "sha256": "8bcc2e1fda5083f8fbbda1243ab4f80a423a3aef8419f32542e110ada1eee9ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e05e631354b706bb577e4c2561e3efc6dcf4d659d18fd147210a73c3d1f52e07"
     }
   }
