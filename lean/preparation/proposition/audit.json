@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular states and pure states are admitted, including zero eigenvalues. The one-dimensional density-matrix space is a singleton, and zero dimension is excluded.",
+      "clause": "domain",
+      "conclusion": "All claimed pair and triple metric laws apply inside the density-matrix space of each such positive dimension, as requested on page twelve.",
+      "definitions": "The subtype of square complex matrices constrained by positive semidefiniteness and trace one is exactly the density-matrix domain of Section Two, subsection B, page four.",
+      "dependencies": "Mathlib matrix positive semidefiniteness and trace express the state constraints directly. The exact type elaboration remains subject to pinned server CI.",
+      "hypotheses": "Both trace one and positive semidefiniteness occur in the subtype. No rank, full-support, distinctness or commutation constraint changes the quantified set.",
+      "nonvacuity": "The normalized identity gives a density matrix in every allowed dimension, while dimension two and above permit genuinely distinct states.",
+      "quantifiers": "The universal natural number binder with a strict positivity condition represents every positive finite dimension, and all subsequent states share that index type.",
+      "scope_and_credit": "The paper defines states on page four and asks the independent all-mixed-state metric question on page twelve. The question is attributed to Briët and Harremoës at that explicit source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero root contributes zero through the multiplicative factor even at a singular state. This matches the continuous extension of the entropy summand and handles degenerate spectra.",
+      "clause": "entropy",
+      "conclusion": "The outer negative sign and the product of each eigenvalue with its natural logarithm implement the von Neumann entropy of Equation Five on page four.",
+      "definitions": "For positive semidefinite matrices the characteristic polynomial roots are real and nonnegative. Taking real parts preserves their values, and the multiset map and sum includes their multiplicities exactly as the spectral trace entropy does.",
+      "dependencies": "The expression uses Mathlib characteristic polynomials and their root multisets over the complex numbers, together with real part, real logarithm and multiset sum.",
+      "hypotheses": "The inputs used in the metric are trace-one positive semidefinite matrices or their convex midpoint, so the logarithmic spectral summands are interpreted on the relevant nonnegative eigenvalues.",
+      "nonvacuity": "Every normalized identity has a well-defined spectrum and every allowed rank-one state also has a spectrum, so the formula is meaningful on interior and boundary inputs.",
+      "quantifiers": "The entropy is defined for matrices of the fixed arbitrary size. Whenever it is evaluated by the distance, its argument is one of the two states or their density-matrix midpoint.",
+      "scope_and_credit": "The spectral trace convention comes from Equation Five and the states subsection of the Briët and Harremoës paper. It is a definition supporting the original metric question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No logarithm of an inverse or nonsingular assumption appears. Identical states yield a zero entropy gap, and singular states use the zero-eigenvalue convention.",
+      "clause": "sqrt-distance",
+      "conclusion": "The displayed distance is the square root of the equal-weight order-one quantum Jensen divergence, precisely Equation Eleven at order one and the square root in the page-twelve question.",
+      "definitions": "The complex scalar one half acts on the matrix sum to form the midpoint. Subtracting half the sum of the two real entropies gives the order-one equal-weight divergence, with the entire difference under the real square root.",
+      "dependencies": "The frozen entropy definition and Mathlib scalar multiplication, real arithmetic and real square root suffice to express the distance. The entropy gap is mathematically nonnegative on these inputs, so real square root has the intended meaning.",
+      "hypotheses": "Both arguments lie in the trace-one positive semidefinite subtype, and their midpoint again lies in that domain. Positivity of the divergence follows from the standard concavity property of von Neumann entropy.",
+      "nonvacuity": "Equal mixtures exist for every pair in the nonempty convex set of states, including distinct states of dimension two and higher.",
+      "quantifiers": "The distance is a function on pairs from the same dimension-specific subtype, and the subsequent universal pair and triple binders apply it to all permitted arguments.",
+      "scope_and_credit": "The original authors state the entropy-gap definition on page five and the square-root question on page twelve. The target restricts the order to one as the question requires.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical inputs have zero distance and all singular states remain admitted. There is no requirement that the distance be strictly positive for every pair.",
+      "clause": "nonnegative",
+      "conclusion": "The inequality zero less than or equal to the distance is precisely the first part of the metric definition on page five. The order of the operands is correct.",
+      "definitions": "Distance is the real square root of the entropy gap from the immediately preceding local definition. Its real codomain is the codomain in Definition One.",
+      "dependencies": "The nonnegativity conjunct uses the real order and the definition of distance. The standard square-root nonnegativity property applies with the intended nonnegative entropy gap.",
+      "hypotheses": "Each member of the pair satisfies the common dimension, positive semidefiniteness and unit-trace constraints already fixed by the subtype.",
+      "nonvacuity": "A normalized identity can be used for both states in every dimension, and distinct states give additional pairs in dimensions of at least two.",
+      "quantifiers": "The clause is universally quantified over an arbitrary pair of states in each positive dimension, including coincident and noncommuting inputs.",
+      "scope_and_credit": "Definition One, condition one on page five, supplies this distance property for the page-twelve metric question of Briët and Harremoës.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident states are required to have exactly zero distance. At dimension one all pairs coincide; in higher dimensions distinct states are also in the quantified domain.",
+      "clause": "separation",
+      "conclusion": "The biconditional includes both implications: zero distance forces identical states, and identical states have zero distance. Definition One explicitly requires this for a metric.",
+      "definitions": "Equality of the subtype states is equality of the underlying matrices, since the extra subtype components are proofs. The left side is equality of the defined real distance to zero.",
+      "dependencies": "The equivalence relies on the defined distance, real equality, and subtype equality. The usual separation property of the order-one divergence is discussed in the introduction on page two.",
+      "hypotheses": "Both inputs are positive semidefinite of trace one. Their ranks may differ and their spectra may include zero eigenvalues.",
+      "nonvacuity": "The domain has the normalized identity, and distinct rank-one projections in dimension at least two make the converse separation assertion substantive.",
+      "quantifiers": "For every pair of density matrices in an arbitrary positive common dimension, the equivalence is required with no distinctness precondition.",
+      "scope_and_credit": "This is the metric refinement following the pseudometric definition on page five. The claim is part of the historical metric question rather than a claim about an embedding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symmetric expression is meaningful at equal inputs and when one or both states are singular, with the same zero-root convention.",
+      "clause": "symmetry",
+      "conclusion": "The equality of the distance from the first state to the second and from the second back to the first is condition two of Definition One.",
+      "definitions": "The distance expression uses the equally weighted matrix sum and equal average of the two entropies. Swapping both state arguments corresponds to swapping them in the source formula.",
+      "dependencies": "Scalar and matrix addition in the midpoint and real addition in the entropy average provide the operations represented in the source and frozen Lean distance.",
+      "hypotheses": "The same trace-one and positive semidefiniteness conditions apply to the two inputs independently, including noncommuting states.",
+      "nonvacuity": "Both equal and distinct pairs of states exist in appropriate positive dimensions, so symmetry is required throughout the full domain.",
+      "quantifiers": "Each ordered pair is quantified, and both orders of that pair occur at the same positive dimension with the same subtype.",
+      "scope_and_credit": "Definition One, condition two on page five, and the discussion of the divergence on page two establish the intended symmetry clause of the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated states, singular states, pure states and the unique state in dimension one are included. The inequality must hold also at these boundaries.",
+      "clause": "triangle",
+      "conclusion": "The distance from the first to the third is bounded above by the sum of distances via the second. By the symmetry clause and the arbitrary choice of names, this is the triangle inequality in Definition One.",
+      "definitions": "Each of the three distances uses exactly the same square-root entropy-gap function and the same density-matrix subtype.",
+      "dependencies": "This clause can use the defined entropy, distance, real order and addition. A general triangle-inequality proof is a separate proof obligation and no replacement by a trace exponential kernel assertion has been made.",
+      "hypotheses": "All three states satisfy the original trace-one positive semidefinite condition; the target assumes neither pairwise commuting states nor purity nor any rank lower bound.",
+      "nonvacuity": "Positive dimensions have nonempty state spaces. In dimensions at least two distinct, potentially noncommuting triples make the condition a substantive general metric assertion.",
+      "quantifiers": "After arbitrary first and second states, the final universal binder ranges over every third density matrix of the same dimension. The nested form is equivalent to universal quantification over all ordered triples.",
+      "scope_and_credit": "The page-twelve first sentence asks this general metric property. The next sentence is a different conjecture and its refutation supplies no proof or disproof of this triangle inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00d0fe50bbce9133a256788164e3bc9c6793aa48a8e6f0b8b9996d2b20d3f38d",
+  "repository": "lean4human/L4H-20261211-064050-DF93-QuantumJensenShannonDivergenceSquareRootMetric",
+  "reviewer_operation": "site-review-peySr6yUBBCRuRgORwE7CNK5g7658d5fKtyFvEZs9eQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact question is the first sentence of the second paragraph of Section Six on page twelve of arXiv 0806.4472 version four, also anticipated on page two. The States subsection, Equation Five and the order-one entropy limit on page four, together with Equation Eleven and Definition One on page five, determine all its mathematical content. The frozen manuscript specifies arbitrary positive common dimension, trace-one positive semidefinite complex matrices, all eigenvalues with multiplicities, the continuous zero-eigenvalue convention, the equally weighted entropy gap and its square root. Its full four-law metric display and corresponding Lean conjuncts cover the complete requested statement, including arbitrary noncommuting and singular states. The subsequent conjecture on exponential convexity and its conditional stronger embedding consequence have different scopes. The fixed dossier records a later metric result by Dániel Virosztek, but no matching fixed Lean solution has been supplied for this proposition. This audit supports source correspondence and leaves pinned elaboration to the service.",
+  "source_digest": "8bcc2e1fda5083f8fbbda1243ab4f80a423a3aef8419f32542e110ada1eee9ec",
+  "target_id": "proposition"
+}
