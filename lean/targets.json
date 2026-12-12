@@ -32,11 +32,11 @@
         "locator": "Section Six, Conclusions and Open Problems, page twelve, first sentence of the second paragraph",
         "path": "README.md",
         "prior_credit": "Jop Briët and Peter Harremoës posed the metric question. Dániel Virosztek later proved the metric property in all finite dimensions.",
-        "revision": "834e511e2e4902630ce1e0c2b56d1011426a61c1",
-        "sha256": "8bcc2e1fda5083f8fbbda1243ab4f80a423a3aef8419f32542e110ada1eee9ec"
+        "revision": "1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
+        "sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35"
       },
       "state": "preparing",
-      "target_digest": "e05e631354b706bb577e4c2561e3efc6dcf4d659d18fd147210a73c3d1f52e07"
+      "target_digest": "df4e67eebf3ce40c25627ce2b9cec9d9701469b820973f0b7b2db8e2ec4ecc31"
     }
   }
 }
