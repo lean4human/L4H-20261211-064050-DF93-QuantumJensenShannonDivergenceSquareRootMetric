@@ -24,6 +24,30 @@
           "value": "此题问两个量子态等权混合产生的熵差，取平方根后能否在任意有限维中给出度量。量词包括彼此不对易的混态三元组。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included. Rank deficient states, including pure states, are allowed and zero eigenvalues contribute zero by the continuous entropy convention. Equal or repeated states occur in the pair and triple quantifiers.",
+        "correspondence": {
+          "conclusion": "For every pair the real square root is nonnegative, its zero set consists exactly of equal pairs, and swapping the arguments preserves its value. For every triple it satisfies the triangle inequality.",
+          "correspondence": "The characteristic polynomial roots recover the eigenvalues with multiplicity, and each root is real on the entropy inputs. The Lean midpoint and subtraction give the entropy gap, and the four conjuncts give the metric laws in Definition One.",
+          "definitions": "The States subsection on page four defines density matrices. Equation Five specifies natural logarithm entropy, and Equation Eleven on page five specializes the quantum divergence to an equal mixture. Definition One there gives the metric laws.",
+          "hypotheses": "For each positive dimension the states act on one complex Hilbert space and are positive semidefinite with trace one. The hypotheses allow singular matrices and all choices of relative eigenbases.",
+          "reviewer": "site-review-wveTo571CGfWc0hp03yKwlmFB1LB6RAFv7w2GSfc3-8",
+          "scope": "The target states the order one metric question on the entire finite dimensional density matrix space. The following sentence poses a separate conjecture about exponential convexity, and the next sentence gives its conditional embedding consequence.",
+          "source_statement": "The first sentence of paragraph two in Section Six on page twelve of the fourth arXiv version asks whether the square root of the order one quantum Jensen–Shannon divergence is a metric for all mixed states."
+        },
+        "dependencies": "Mathlib supplies the scoped complex order for positive semidefiniteness, the matrix trace and characteristic polynomial roots, and real logarithm and square root. Concavity of the von Neumann entropy ensures that the radicand is nonnegative on state pairs.",
+        "domains": "Each positive natural dimension defines the common finite matrix index type. The complex matrix is checked for positive semidefiniteness and trace one, and the distance takes real values.",
+        "evidence": {
+          "audit_sha256": "eafd0f4dd6c357a6595990511c054e0113f8bbfd1a6b92c49580ffc423f8ac33",
+          "owner_pull_request": 2,
+          "proposal_sha256": "d1475dcbccba15bcf1bfb41040d1b1e1a42169e6a5655d1ecc335c050092719e"
+        },
+        "nonvacuity": "Every positive dimension has a density matrix, for example the normalized identity or the projection onto the first coordinate. Different rank one coordinate projections yield distinct states in dimension two.",
+        "preparer": "site-publication-1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
+        "reviewer": "site-review-wveTo571CGfWc0hp03yKwlmFB1LB6RAFv7w2GSfc3-8",
+        "source_sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35",
+        "target_digest": "df4e67eebf3ce40c25627ce2b9cec9d9701469b820973f0b7b2db8e2ec4ecc31"
+      },
       "source": {
         "authors": [
           "Jop Briët",
@@ -35,7 +59,7 @@
         "revision": "1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
         "sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df4e67eebf3ce40c25627ce2b9cec9d9701469b820973f0b7b2db8e2ec4ecc31"
     }
   }
