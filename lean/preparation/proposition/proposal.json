@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be arbitrary. Each state is an $n\\times n$ complex positive semidefinite matrix of trace one. The states may be singular and may fail to commute. All states in a given metric axiom act on the same space.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    let DensityMatrix := {A : Matrix (Fin n) (Fin n) ℂ // A.PosSemidef ∧ A.trace = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order-one quantum Jensen–Shannon divergence uses the von Neumann entropy\n\n$$S(A)=-\\sum_{i=1}^{n}\\lambda_i(A)\\ln\\lambda_i(A),$$\n\nwhere the eigenvalues $\\lambda_i(A)$ of the density matrix $A$ are counted with multiplicity. Use the natural logarithm and the continuous convention $0\\ln 0=0$.",
+      "id": "entropy",
+      "lean_fragment": "let entropy : Matrix (Fin n) (Fin n) ℂ → ℝ := fun A =>\n      (A.charpoly.roots.map (fun z : ℂ => -(z.re * Real.log z.re))).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an equally weighted pair of states, set\n\n$$\\operatorname{QJD}_1(\\rho,\\sigma)\n  =S\\!\\left(\\frac{\\rho+\\sigma}{2}\\right)-\\frac{S(\\rho)+S(\\sigma)}{2},\n  \\qquad d(\\rho,\\sigma)=\\sqrt{\\operatorname{QJD}_1(\\rho,\\sigma)}.$$",
+      "id": "sqrt-distance",
+      "lean_fragment": "let distance : DensityMatrix → DensityMatrix → ℝ := fun ρ σ =>\n      Real.sqrt (entropy ((1 / 2 : ℂ) • (ρ.val + σ.val)) -\n        (entropy ρ.val + entropy σ.val) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "id": "nonnegative",
+      "lean_fragment": "∀ ρ σ : DensityMatrix,\n      0 ≤ distance ρ σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "id": "separation",
+      "lean_fragment": "(distance ρ σ = 0 ↔ ρ = σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "id": "symmetry",
+      "lean_fragment": "distance ρ σ = distance σ ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "id": "triangle",
+      "lean_fragment": "(∀ τ : DensityMatrix, distance ρ τ ≤ distance ρ σ + distance σ τ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies density matrices on a common finite dimensional complex space, computes entropy from their eigenvalues and asserts all four metric laws for the square root of the equal weight divergence.",
+      "credit": "Jop Briët and Peter Harremoës state this open question in the conclusions of their paper. Dániel Virosztek later established the metric property in every finite dimension.",
+      "motivation": "Briët and Harremoës ask whether the square root of the entropy gap for an equal mixture of two quantum states is a metric in every finite dimension. The question covers mixed states that can fail to commute.",
+      "statement": "The order-one quantum Jensen–Shannon divergence uses the von Neumann entropy\n\n$$S(A)=-\\sum_{i=1}^{n}\\lambda_i(A)\\ln\\lambda_i(A),$$\n\nwhere the eigenvalues $\\lambda_i(A)$ of the density matrix $A$ are counted with multiplicity. Use the natural logarithm and the continuous convention $0\\ln 0=0$. For an equally weighted pair of states, set\n\n$$\\operatorname{QJD}_1(\\rho,\\sigma)\n  =S\\!\\left(\\frac{\\rho+\\sigma}{2}\\right)-\\frac{S(\\rho)+S(\\sigma)}{2},\n  \\qquad d(\\rho,\\sigma)=\\sqrt{\\operatorname{QJD}_1(\\rho,\\sigma)}.$$\n\nFor every positive integer $n$, does $d$ define a metric on the density matrices on $\\mathbb C^n$? That is, do the following hold for all density matrices $\\rho,\\sigma,\\tau$ on that same space?\n\n$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "title": "Does the square root of quantum Jensen–Shannon divergence define a metric on all mixed states?"
+    },
+    "zh": {
+      "contribution": "形式化明确规定同一有限维复空间上的密度矩阵，从特征值计算熵，并要求等权散度的平方根满足四条度量公理。",
+      "credit": "约普·布里埃与彼得·哈勒默斯在论文结语中提出此开放问题。丹尼尔·维罗斯泰克后来证明了任意有限维中的度量性质。",
+      "motivation": "布里埃与哈勒默斯询问，两个量子态等权混合所产生的熵差取平方根后，能否在任意有限维中给出度量。问题包括彼此不对易的混态。",
+      "statement": "一阶量子 Jensen–Shannon 散度用冯·诺依曼熵定义。\n\n$$S(A)=-\\sum_{i=1}^{n}\\lambda_i(A)\\ln\\lambda_i(A),$$\n\n其中 $\\lambda_i(A)$ 是密度矩阵 $A$ 的特征值，按重数计入。取自然对数，并按连续延拓约定 $0\\ln 0=0$。对两个态的等权混合，定义\n\n$$\\operatorname{QJD}_1(\\rho,\\sigma)\n  =S\\!\\left(\\frac{\\rho+\\sigma}{2}\\right)-\\frac{S(\\rho)+S(\\sigma)}{2},\n  \\qquad d(\\rho,\\sigma)=\\sqrt{\\operatorname{QJD}_1(\\rho,\\sigma)}.$$\n\n对每个正整数 $n$，$d$ 是否为 $\\mathbb C^n$ 上密度矩阵集合的度量？也就是说，对同一空间上的任意密度矩阵 $\\rho,\\sigma,\\tau$，下列各式是否都成立？\n\n$$\n\\begin{gathered}\n0\\le d(\\rho,\\sigma),\\qquad d(\\rho,\\sigma)=0\\ \\Longleftrightarrow\\ \\rho=\\sigma,\\\\\nd(\\rho,\\sigma)=d(\\sigma,\\rho),\\qquad\nd(\\rho,\\tau)\\le d(\\rho,\\sigma)+d(\\sigma,\\tau).\n\\end{gathered}\n$$",
+      "title": "量子 Jensen–Shannon 散度的平方根在所有混态上是否为度量？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064050-DF93-QuantumJensenShannonDivergenceSquareRootMetric",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included. Rank deficient states, including pure states, are allowed and zero eigenvalues contribute zero by the continuous entropy convention. Equal or repeated states occur in the pair and triple quantifiers.",
+    "correspondence": {
+      "conclusion": "For every pair the real square root is nonnegative, its zero set consists exactly of equal pairs, and swapping the arguments preserves its value. For every triple it satisfies the triangle inequality.",
+      "correspondence": "The characteristic polynomial roots recover the eigenvalues with multiplicity, and each root is real on the entropy inputs. The Lean midpoint and subtraction give the entropy gap, and the four conjuncts give the metric laws in Definition One.",
+      "definitions": "The States subsection on page four defines density matrices. Equation Five specifies natural logarithm entropy, and Equation Eleven on page five specializes the quantum divergence to an equal mixture. Definition One there gives the metric laws.",
+      "hypotheses": "For each positive dimension the states act on one complex Hilbert space and are positive semidefinite with trace one. The hypotheses allow singular matrices and all choices of relative eigenbases.",
+      "reviewer": "site-review-wveTo571CGfWc0hp03yKwlmFB1LB6RAFv7w2GSfc3-8",
+      "scope": "The target states the order one metric question on the entire finite dimensional density matrix space. The following sentence poses a separate conjecture about exponential convexity, and the next sentence gives its conditional embedding consequence.",
+      "source_statement": "The first sentence of paragraph two in Section Six on page twelve of the fourth arXiv version asks whether the square root of the order one quantum Jensen–Shannon divergence is a metric for all mixed states."
+    },
+    "dependencies": "Mathlib supplies the scoped complex order for positive semidefiniteness, the matrix trace and characteristic polynomial roots, and real logarithm and square root. Concavity of the von Neumann entropy ensures that the radicand is nonnegative on state pairs.",
+    "domains": "Each positive natural dimension defines the common finite matrix index type. The complex matrix is checked for positive semidefiniteness and trace one, and the distance takes real values.",
+    "nonvacuity": "Every positive dimension has a density matrix, for example the normalized identity or the projection onto the first coordinate. Different rank one coordinate projections yield distinct states in dimension two.",
+    "preparer": "site-publication-1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
+    "reviewer": "site-review-wveTo571CGfWc0hp03yKwlmFB1LB6RAFv7w2GSfc3-8",
+    "source_sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35",
+    "target_digest": "df4e67eebf3ce40c25627ce2b9cec9d9701469b820973f0b7b2db8e2ec4ecc31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jop Briët",
+      "Peter Harremoës"
+    ],
+    "locator": "Section Six, Conclusions and Open Problems, page twelve, first sentence of the second paragraph",
+    "path": "README.md",
+    "prior_credit": "Jop Briët and Peter Harremoës posed the metric question. Dániel Virosztek later proved the metric property in all finite dimensions.",
+    "revision": "1c5c3a9e10b7d9e8321d4290632ff701e15d635d",
+    "sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35"
+  },
+  "source_digest": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35",
+  "sources": {
+    "README.md": {
+      "sha256": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let DensityMatrix := {A : Matrix (Fin n) (Fin n) ℂ // A.PosSemidef ∧ A.trace = 1}\n    let entropy : Matrix (Fin n) (Fin n) ℂ → ℝ := fun A =>\n      (A.charpoly.roots.map (fun z : ℂ => -(z.re * Real.log z.re))).sum\n    let distance : DensityMatrix → DensityMatrix → ℝ := fun ρ σ =>\n      Real.sqrt (entropy ((1 / 2 : ℂ) • (ρ.val + σ.val)) -\n        (entropy ρ.val + entropy σ.val) / 2)\n    ∀ ρ σ : DensityMatrix,\n      0 ≤ distance ρ σ ∧\n      (distance ρ σ = 0 ↔ ρ = σ) ∧\n      distance ρ σ = distance σ ρ ∧\n      (∀ τ : DensityMatrix, distance ρ τ ≤ distance ρ σ + distance σ τ)\n",
+    "state": "preparing",
+    "target_digest": "df4e67eebf3ce40c25627ce2b9cec9d9701469b820973f0b7b2db8e2ec4ecc31"
+  },
+  "target_id": "proposition"
+}

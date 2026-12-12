@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and singular matrices are included. A zero dimensional matrix would have trace zero.",
+      "clause": "domain",
+      "conclusion": "The subtype supplies exactly the common domain for every pair and triple in the metric conclusion.",
+      "definitions": "The subtype selects square complex matrices that are positive semidefinite and have trace one, as in the States subsection.",
+      "dependencies": "The scoped complex order gives nonnegativity precisely for real complex numbers with nonnegative real part, as required by the Hermitian quadratic form.",
+      "hypotheses": "The only restrictions on the chosen states are the positivity of dimension and the defining density matrix conditions.",
+      "nonvacuity": "The normalized identity gives a state in every positive dimension and the first two coordinate projections differ in dimension two.",
+      "quantifiers": "The outer natural number is arbitrary subject to positivity, and every subsequent state uses that same dimension.",
+      "scope_and_credit": "This domain is the full finite dimensional density matrix domain of the question stated by Briët and Harremoës.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue contributes zero through multiplication by zero in Lean, agreeing with the continuous extension.",
+      "clause": "entropy",
+      "conclusion": "Summing the negatives of the eigenvalues times their natural logarithms is the spectral form of Equation Five.",
+      "definitions": "The characteristic polynomial roots list all eigenvalues with multiplicity and the real parts recover their values on Hermitian inputs.",
+      "dependencies": "This definition uses the characteristic polynomial root multiset and the real natural logarithm supplied by Mathlib.",
+      "hypotheses": "The entropy inputs are positive semidefinite, since the two states and their midpoint are positive semidefinite with trace one.",
+      "nonvacuity": "For a positive dimensional square matrix the characteristic polynomial is monic of degree equal to the dimension and splits over the complex numbers.",
+      "quantifiers": "The local entropy function is evaluated on the two states and their midpoint in every positive dimension.",
+      "scope_and_credit": "Equation Five defines the entropy of Briët and Harremoës, using von Neumann entropy at order one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On equal states the gap is zero. The entropy remains defined when either state or their midpoint has zero eigenvalues.",
+      "clause": "sqrt-distance",
+      "conclusion": "The real square root of the entropy gap is precisely the distance in the question on page twelve.",
+      "definitions": "The midpoint uses the scalar one half and the expression subtracts the arithmetic mean of the two input entropies.",
+      "dependencies": "Equation Eleven and the order one entropy limit identify the gap, and real square root applies to its nonnegative value.",
+      "hypotheses": "The midpoint remains within the state space by positive semidefiniteness and linearity of trace. Entropy concavity makes the gap nonnegative.",
+      "nonvacuity": "The midpoint and entropy gap are defined for every chosen pair, including pairs of distinct states in dimension two.",
+      "quantifiers": "Both arguments range over all ordered pairs of same dimensional density matrices at each positive dimension.",
+      "scope_and_credit": "This is the equal weight two state case specified by Briët and Harremoës for the order one question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonnegativity condition allows equality when the two states coincide, including in dimension one.",
+      "clause": "nonnegative",
+      "conclusion": "The first comparison places zero on the lower side and the distance value on the upper side.",
+      "definitions": "The symbol for distance refers to the real square root of the equal mixture entropy gap.",
+      "dependencies": "Real square root produces a nonnegative value, matching the first law in the source definition.",
+      "hypotheses": "The pair obeys only the density matrix conditions, which ensure the entropy gap is defined and nonnegative.",
+      "nonvacuity": "An equal pair exists in every positive dimension and yields distance zero, so the clause includes actual inputs.",
+      "quantifiers": "The first conjunct applies to every ordered pair of states in each positive dimension.",
+      "scope_and_credit": "Definition One on page five includes nonnegativity as part of the metric question in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the space contains a unique state the diagonal direction still applies, and differing singular states are covered in larger dimensions.",
+      "clause": "separation",
+      "conclusion": "The two directions say that zero distance forces equality and equal states have zero distance.",
+      "definitions": "The left side is equality of the real distance to zero and the right side is equality of the density matrices.",
+      "dependencies": "The equivalence uses equality of the density subtype, where proof irrelevance identifies elements with the same matrix.",
+      "hypotheses": "Both inputs are trace one positive semidefinite matrices of the same size. Matrix equality uses the underlying entries.",
+      "nonvacuity": "Each dimension gives a diagonal instance and dimension two gives distinct coordinate projections to which the same law applies.",
+      "quantifiers": "The equivalence is required universally for the two states selected in the same dimension.",
+      "scope_and_credit": "The final sentence of Definition One requires this zero distance equivalence for a metric.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symmetry statement also applies to equal states and to states with repeated or zero eigenvalues.",
+      "clause": "symmetry",
+      "conclusion": "The third conjunct equates the forward distance with the distance after swapping the two inputs.",
+      "definitions": "Both sides use the same entropy gap and square root with the order of the two state arguments interchanged.",
+      "dependencies": "Matrix addition and arithmetic averaging of the real entropies are commutative, consistent with the source symmetry law.",
+      "hypotheses": "The size is shared so that matrix addition and swapping the pair both stay within the given domain.",
+      "nonvacuity": "Any positive dimension supplies a pair to swap, and dimension two permits a swap of distinct states.",
+      "quantifiers": "The clause quantifies over every ordered pair, including pairs of noncommuting density matrices.",
+      "scope_and_credit": "Definition One lists symmetry as the second distance law, which is included in the metric statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated states and singular or noncommuting triples remain within the universal statement.",
+      "clause": "triangle",
+      "conclusion": "The direct distance from first to third is bounded above by the sum through the second, the law in Definition One after relabeling and using symmetry.",
+      "definitions": "The three distances are computed with the same midpoint entropy formula and real square root on each pair.",
+      "dependencies": "The stated inequality is between real values, with the symmetry conjunct permitting the equivalent ordering used in the source.",
+      "hypotheses": "All three objects are states in one complex matrix space. The definition imposes no common eigenbasis on the triple.",
+      "nonvacuity": "Every positive dimension admits a repeated triple, and dimension two admits distinct states without a shared eigenbasis.",
+      "quantifiers": "After the arbitrary pair, the last conjunct ranges over an arbitrary third state in the same dimension, covering every ordered triple.",
+      "scope_and_credit": "The all states triangle law belongs to the metric question, while the next sentence of Section Six concerns an exponential convexity conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1475dcbccba15bcf1bfb41040d1b1e1a42169e6a5655d1ecc335c050092719e",
+  "repository": "lean4human/L4H-20261211-064050-DF93-QuantumJensenShannonDivergenceSquareRootMetric",
+  "reviewer_operation": "site-review-wveTo571CGfWc0hp03yKwlmFB1LB6RAFv7w2GSfc3-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of the second paragraph of Section Six on page twelve asks whether the square root of the order one quantum Jensen–Shannon divergence is a metric on all mixed states. Page four specifies the density matrix space and the natural logarithm entropy, and page five gives the equal mixture formula and the metric axioms. The frozen written statement and Lean use arbitrary common positive dimension, complex trace one positive semidefinite matrices, spectral entropy with multiplicities and zero contributions, the square root of the equal mixture entropy gap, and all four metric laws. The density matrix definition includes pure states as boundary points. The local complex order instance provides the standard positivity condition. The neighboring exponential convexity conjecture and the conditional stronger embedding claim have their own mathematical scope.",
+  "source_digest": "b38a340211f376c39df8c3e21e2b7b828d04851dc7120f179a8246ff55f44d35",
+  "target_id": "proposition"
+}
