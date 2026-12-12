@@ -1,5 +1,6 @@
 import Mathlib
 
+open scoped ComplexOrder in
 def wishpool_target_prop : Prop :=
   ∀ n : ℕ, 0 < n →
     let DensityMatrix := {A : Matrix (Fin n) (Fin n) ℂ // A.PosSemidef ∧ A.trace = 1}
